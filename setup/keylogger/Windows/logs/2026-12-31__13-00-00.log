@@ -12,3 +12,7 @@ git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt17[RSHIFT]'
 git_push
 [CAPSLOCK]PROMPT_18_-_A[CAPSLOCK]chievements_and_[CAPSLOCK]S[CAPSLOCK]treacks_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ks_[RSHIFT];_create_achievements_with_learning_points,_daily_streaks,_badges_and_daliy/weekly_goals._[CAPSLOCK]I[CAPSLOCK]nclude_first_word,_first_quiz,10,50_and_100_words,_and_seven-[CAPSLOCK]D[CAPSLOCK]ay_streak_badges._[CAPSLOCK]U[CAPSLOCK]nlock_only_afteer[BACKSPACE][BACKSPACE]r_actual_copletion[LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][RIGHT]m[RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT]
 git_add_.
+git_comit[BACKSPACE][BACKSPACE]mit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt18[RSHIFT]'
+git_push
+[CAPSLOCK]PROMPT_19_-_U[CAPSLOCK]ser_profile_[RSHIFT];_create_a_user_profile_with_username,_email,_avatar,_edir_[BACKSPACE][BACKSPACE]d_profile,_ler+[BACKSPACE][BACKSPACE]arning_goal[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]level,_goals,_words_learned.[BACKSPACE],_quiz_performance,_achievements_and_favourites_count,_[CAPSLOCK]S[CAPSLOCK]ave_changes_locally_and_support_gi[BACKSPACE]ur[BACKSPACE]est_profiles.
+git_add_.
