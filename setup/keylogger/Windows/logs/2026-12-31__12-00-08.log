@@ -40,3 +40,7 @@ git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt10[RSHIFT]'
 git_push
 [CAPSLOCK]PROMPT_11_-_I[CAPSLOCK]ntractive_flscrds_[RSHIFT];_build_intrctive_fk[BACKSPACE]lashcards_with_flip_anu[BACKSPACE]imtions_displaying_words,_meanings,_definitions,_examples_and_synonyms._[CAPSLOCK]I[CAPSLOCK]nclude_next,_previous,_shuffle,_mark_as_learned.[BACKSPACE],_g[BACKSPACE]favourites_and_progress_tracl[BACKSPACE]king._[CAPSLOCK]S[CAPSLOCK]ve[BACKSPACE][BACKSPACE]v[BACKSPACE]ave_session_progress.
 git_add_.
+git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt11[RSHIFT]'
+git_push
+[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][CAPSLOCK]PROMPT_12_-_L[CAPSLOCK]earing_[CAPSLOCK]M[CAPSLOCK]odes_[RSHIFT][RSHIFT][RSHIFT];_[CAPSLOCK]A[CAPSLOCK]dd_beginner,_intermdu[BACKSPACE]iate,_advanced,_daily_vocabulary,_revision_and_random_word_learnimng[BACKSPACE][BACKSPACE][BACKSPACE]ng_modes._[CAPSLOCK]I[CAPSLOCK]nclude_mode_selection,_difficulty_filters,_word_counts_and_saved_session_progress.
+[BACKSPACE]git_add_.
