@@ -32,5 +32,9 @@ class FirebaseAuthService {
     return _auth.createUserWithEmailAndPassword(email: email, password: password);
   }
 
+  Future<void> sendPasswordResetEmail({required String email}) {
+    return _auth.sendPasswordResetEmail(email: email);
+  }
+
   Future<void> signOut() => _auth.signOut();
 }

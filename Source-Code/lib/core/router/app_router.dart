@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../views/auth/forgot_password_screen.dart';
 import '../../views/auth/login_screen.dart';
+import '../../views/auth/signup_screen.dart';
 import '../../views/home/home_screen.dart';
 import '../../views/onboarding/onboarding_screen.dart';
 import '../../views/settings/settings_screen.dart';
@@ -50,6 +52,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'login',
         builder: (BuildContext context, GoRouterState state) =>
             const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/signup',
+        name: 'signup',
+        builder: (BuildContext context, GoRouterState state) =>
+            const SignUpScreen(),
+      ),
+      GoRoute(
+        path: '/forgot-password',
+        name: 'forgot-password',
+        builder: (BuildContext context, GoRouterState state) =>
+            const ForgotPasswordScreen(),
       ),
       GoRoute(
         path: '/settings',

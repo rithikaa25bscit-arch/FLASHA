@@ -17,6 +17,7 @@ class LocalStorageService {
 
   static const String _themeModeKey = 'theme_mode';
   static const String _onboardingCompleteKey = 'onboarding_complete';
+  static const String _guestModeKey = 'guest_mode';
 
   String? getThemeMode() => _prefs.getString(_themeModeKey);
 
@@ -26,4 +27,8 @@ class LocalStorageService {
 
   Future<bool> setOnboardingComplete(bool value) =>
       _prefs.setBool(_onboardingCompleteKey, value);
+
+  bool isGuestMode() => _prefs.getBool(_guestModeKey) ?? false;
+
+  Future<bool> setGuestMode(bool value) => _prefs.setBool(_guestModeKey, value);
 }

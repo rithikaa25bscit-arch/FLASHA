@@ -40,6 +40,10 @@ class AuthRepository {
     return _mapFirebaseUser(credential.user);
   }
 
+  Future<void> sendPasswordResetEmail(String email) {
+    return _authService.sendPasswordResetEmail(email: email);
+  }
+
   Future<void> signOut() => _authService.signOut();
 
   UserModel? _mapFirebaseUser(User? user) {
