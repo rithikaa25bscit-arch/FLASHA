@@ -140,6 +140,25 @@ class SettingsScreen extends ConsumerWidget {
                           value: settings.notificationsEnabled,
                           onChanged: notifier.setNotificationsEnabled,
                         ),
+                        if (settings.notificationsEnabled)
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading: const Icon(Icons.alarm_rounded),
+                            title: const Text('Reminder Time'),
+                            trailing: Text(
+                              settings.reminderTime.format(context),
+                              style: textTheme.titleMedium,
+                            ),
+                            onTap: () async {
+                              final picked = await showTimePicker(
+                                context: context,
+                                initialTime: settings.reminderTime,
+                              );
+                              if (picked != null) {
+                                await notifier.setReminderTime(picked);
+                              }
+                            },
+                          ),
                       ],
                     ),
                   ),
