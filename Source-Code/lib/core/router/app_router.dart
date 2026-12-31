@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../models/category_model.dart';
 import '../../models/word_model.dart';
+import '../../views/achievements/achievements_screen.dart';
 import '../../views/auth/forgot_password_screen.dart';
 import '../../views/auth/login_screen.dart';
 import '../../views/auth/signup_screen.dart';
@@ -183,6 +184,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'progress',
         builder: (BuildContext context, GoRouterState state) =>
             const ProgressDashboardScreen(),
+      ),
+      GoRoute(
+        path: '/achievements',
+        name: 'achievements',
+        builder: (BuildContext context, GoRouterState state) =>
+            const AchievementsScreen(),
       ),
     ],
   );

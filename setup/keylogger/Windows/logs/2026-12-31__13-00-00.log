@@ -4,3 +4,7 @@ git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt15[RSHIFT]'
 git_push
 [CAPSLOCK]PROMPT_15[BACKSPACE]6_-_F[CAPSLOCK]avourites_[RSHIFT];_[CAPSLOCK]C[CAPSLOCK]reate_a_favourites_screen_withadd,_remove,_search_am[BACKSPACE]nd_category_filters._[CAPSLOCK]D[CAPSLOCK]isplay_,[BACKSPACE]meanings_and_support_flashcard_and_quiz_practice._[CAPSLOCK]P[CAPSLOCK]ermanently_store_favourites_using_[CAPSLOCK]D[CAPSLOCK]rift/[CAPSLOCK]SQ[CAPSLOCK][CAPSLOCK]L[CAPSLOCK]ite
 git_add_.
+git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt16[RSHIFT]'
+git_push
+[CAPSLOCK]PROMPT_16[BACKSPACE]7_-_P[CAPSLOCK]rogress_[CAPSLOCK]D[CAPSLOCK]ashboard_[RSHIFT];_[CAPSLOCK]B[CAPSLOCK]uild_a_progress_dashboard_showing_tota;_[BACKSPACE][BACKSPACE]l_words_stdied,_learned_words,_quiz_attempts,_accuracy,_completed_sessions,_daily_goals,_weekly_activiti[BACKSPACE]y_and_categories[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]egory_progress._[CAPSLOCK]U[CAPSLOCK]se_actual_database_calculations,_chars_[BACKSPACE][BACKSPACE]ta_[BACKSPACE][BACKSPACE]s_and_progress_bars.
+git_add_.

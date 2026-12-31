@@ -91,6 +91,15 @@ class ProfileScreen extends ConsumerWidget {
                           label: const Text('Progress Dashboard'),
                         ),
                       ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => context.push('/achievements'),
+                          icon: const Icon(Icons.emoji_events_outlined),
+                          label: const Text('Achievements & Streaks'),
+                        ),
+                      ),
                     ],
                   ),
                 ),
