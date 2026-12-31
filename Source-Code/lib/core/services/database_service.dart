@@ -21,7 +21,7 @@ class DatabaseService {
 
     return openDatabase(
       path,
-      version: 2,
+      version: 3,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE flashcards (
@@ -33,10 +33,14 @@ class DatabaseService {
           )
         ''');
         await _createFavoritesTable(db);
+        await _createVocabularyTable(db);
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) {
           await _createFavoritesTable(db);
+        }
+        if (oldVersion < 3) {
+          await _createVocabularyTable(db);
         }
       },
     );
@@ -52,6 +56,15 @@ class DatabaseService {
         example TEXT NOT NULL,
         category TEXT NOT NULL,
         created_at TEXT NOT NULL
+      )
+    ''');
+  }
+
+  Future<void> _createVocabularyTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS vocabulary (
+        word TEXT PRIMARY KEY,
+        payload TEXT NOT NULL
       )
     ''');
   }

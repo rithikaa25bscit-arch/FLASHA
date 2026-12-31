@@ -1,16 +1,25 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:convert';
+import 'dart:io';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sqflite/sqflite.dart';
+
+import '../core/services/database_service.dart';
 import '../core/services/local_storage_service.dart';
 import '../models/word_model.dart';
 
 final dictionaryRepositoryProvider = Provider<DictionaryRepository>((ref) {
-  return DictionaryRepository(ref.watch(localStorageServiceProvider));
+  return DictionaryRepository(
+    ref.watch(localStorageServiceProvider),
+    ref.watch(databaseServiceProvider),
+  );
 });
 
 class DictionaryRepository {
-  DictionaryRepository(this._localStorage);
+  DictionaryRepository(this._localStorage, this._databaseService);
 
   final LocalStorageService _localStorage;
+  final DatabaseService _databaseService;
   static const String _historyKey = 'dictionary_search_history';
 
   final List<WordModel> _localDataset = const [
@@ -112,8 +121,97 @@ class DictionaryRepository {
         .toList();
   }
 
-  /// Hook for future remote dictionary API integration.
-  Future<WordModel?> fetchFromApi(String word) async => null;
+  /// Imports a JSON array of vocabulary words and stores them offline in SQLite.
+  Future<int> importDatasetFromJson(String jsonString) async {
+    final decoded = jsonDecode(jsonString);
+    if (decoded is! List) return 0;
+
+    final db = await _databaseService.database;
+    int imported = 0;
+    for (final item in decoded) {
+      if (item is Map<String, dynamic>) {
+        final word = WordModel.fromJson(item);
+        await db.insert(
+          'vocabulary',
+          {'word': word.word, 'payload': jsonEncode(word.toJson())},
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+        imported++;
+      }
+    }
+    return imported;
+  }
+
+  /// Loads offline words stored in SQLite.
+  Future<List<WordModel>> getOfflineVocabulary() async {
+    final db = await _databaseService.database;
+    final rows = await db.query('vocabulary');
+    return rows
+        .map((r) => WordModel.fromJson(
+              jsonDecode(r['payload'] as String) as Map<String, dynamic>,
+            ))
+        .toList();
+  }
+
+  /// Queries the public dictionary API and caches the result offline.
+  Future<WordModel?> fetchFromApi(String word) async {
+    final trimmed = word.trim();
+    if (trimmed.isEmpty) return null;
+
+    final client = HttpClient();
+    try {
+      final uri = Uri.parse(
+        'https://api.dictionaryapi.dev/api/v2/entries/en/${Uri.encodeComponent(trimmed)}',
+      );
+      final request = await client.getUrl(uri);
+      final response = await request.close();
+      if (response.statusCode != 200) return null;
+
+      final body = await response.transform(utf8.decoder).join();
+      final decoded = jsonDecode(body);
+      if (decoded is! List || decoded.isEmpty) return null;
+
+      final entry = decoded.first as Map<String, dynamic>;
+      final meanings = entry['meanings'] as List<dynamic>? ?? const [];
+      final firstMeaning = meanings.isNotEmpty
+          ? meanings.first as Map<String, dynamic>
+          : <String, dynamic>{};
+      final definitions =
+          firstMeaning['definitions'] as List<dynamic>? ?? const [];
+      final firstDef = definitions.isNotEmpty
+          ? definitions.first as Map<String, dynamic>
+          : <String, dynamic>{};
+
+      final model = WordModel(
+        word: (entry['word'] as String?) ?? trimmed,
+        phonetic: (entry['phonetic'] as String?) ?? '',
+        partOfSpeech: (firstMeaning['partOfSpeech'] as String?) ?? 'word',
+        definition: (firstDef['definition'] as String?) ??
+            'No definition available.',
+        example: (firstDef['example'] as String?) ?? '',
+        synonyms: (firstMeaning['synonyms'] as List<dynamic>?)
+                ?.map((e) => e.toString())
+                .toList() ??
+            const [],
+        antonyms: (firstMeaning['antonyms'] as List<dynamic>?)
+                ?.map((e) => e.toString())
+                .toList() ??
+            const [],
+      );
+
+      final db = await _databaseService.database;
+      await db.insert(
+        'vocabulary',
+        {'word': model.word, 'payload': jsonEncode(model.toJson())},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      return model;
+    } catch (_) {
+      return null;
+    } finally {
+      client.close();
+    }
+  }
 
   List<String> getSearchHistory() {
     return _localStorage.getStringList(_historyKey);
