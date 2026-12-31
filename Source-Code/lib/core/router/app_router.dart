@@ -12,6 +12,7 @@ import '../../views/categories/category_words_screen.dart';
 import '../../views/daily_challenge/daily_challenge_screen.dart';
 import '../../views/dictionary/dictionary_screen.dart';
 import '../../views/dictionary/word_details_screen.dart';
+import '../../views/favorites/favorites_screen.dart';
 import '../../views/flashcards/flashcards_screen.dart';
 import '../../views/home/home_screen.dart';
 import '../../views/learning_modes/learning_modes_screen.dart';
@@ -169,6 +170,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'daily-challenge',
         builder: (BuildContext context, GoRouterState state) =>
             const DailyChallengeScreen(),
+      ),
+      GoRoute(
+        path: '/favorites',
+        name: 'favorites',
+        builder: (BuildContext context, GoRouterState state) =>
+            const FavoritesScreen(),
       ),
     ],
   );

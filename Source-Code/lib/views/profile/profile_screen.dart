@@ -73,6 +73,15 @@ class ProfileScreen extends ConsumerWidget {
                           child: Text(user == null ? 'Sign In' : 'Manage Account'),
                         ),
                       ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => context.push('/favorites'),
+                          icon: const Icon(Icons.favorite_outline_rounded),
+                          label: const Text('My Favorites'),
+                        ),
+                      ),
                     ],
                   ),
                 ),
