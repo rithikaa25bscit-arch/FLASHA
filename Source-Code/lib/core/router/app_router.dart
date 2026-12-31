@@ -19,6 +19,7 @@ import '../../views/learning_modes/learning_modes_screen.dart';
 import '../../views/onboarding/onboarding_screen.dart';
 import '../../views/practice/practice_screen.dart';
 import '../../views/profile/profile_screen.dart';
+import '../../views/progress/progress_dashboard_screen.dart';
 import '../../views/sentence_builder/sentence_builder_screen.dart';
 import '../../views/settings/settings_screen.dart';
 import '../../views/shell/main_shell_screen.dart';
@@ -176,6 +177,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'favorites',
         builder: (BuildContext context, GoRouterState state) =>
             const FavoritesScreen(),
+      ),
+      GoRoute(
+        path: '/progress',
+        name: 'progress',
+        builder: (BuildContext context, GoRouterState state) =>
+            const ProgressDashboardScreen(),
       ),
     ],
   );

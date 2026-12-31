@@ -82,6 +82,15 @@ class ProfileScreen extends ConsumerWidget {
                           label: const Text('My Favorites'),
                         ),
                       ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => context.push('/progress'),
+                          icon: const Icon(Icons.insights_rounded),
+                          label: const Text('Progress Dashboard'),
+                        ),
+                      ),
                     ],
                   ),
                 ),
