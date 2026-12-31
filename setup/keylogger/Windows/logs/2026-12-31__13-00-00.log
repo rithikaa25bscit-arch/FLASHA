@@ -16,3 +16,7 @@ git_comit[BACKSPACE][BACKSPACE]mit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt18[RSHI
 git_push
 [CAPSLOCK]PROMPT_19_-_U[CAPSLOCK]ser_profile_[RSHIFT];_create_a_user_profile_with_username,_email,_avatar,_edir_[BACKSPACE][BACKSPACE]d_profile,_ler+[BACKSPACE][BACKSPACE]arning_goal[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]level,_goals,_words_learned.[BACKSPACE],_quiz_performance,_achievements_and_favourites_count,_[CAPSLOCK]S[CAPSLOCK]ave_changes_locally_and_support_gi[BACKSPACE]ur[BACKSPACE]est_profiles.
 git_add_.
+git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt19[RSHIFT]'
+git_push
+[CAPSLOCK]PROMPT_20_-_S[CAPSLOCK]ettings_[RSHIFT];_[CAPSLOCK]C[CAPSLOCK]reate_settings_g[BACKSPACE]for_light/darj[BACKSPACE]k/system_themes,_text_su[BACKSPACE]ize,_pronounciation_so[BACKSPACE]peed,_daily_goals,_notificatuobns[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ions,_clear_search_history,_reset_progress,_about,_privacy,_and_logout._[CAPSLOCK]S[CAPSLOCK]ave_i[BACKSPACE]y[BACKSPACE]using_sharedpreferences_and_conform_destructt[BACKSPACE]ib[BACKSPACE]ve_actions.
+git_add_.
