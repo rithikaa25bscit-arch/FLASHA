@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # <App Name>
 
 > **Chest No:** `<Chest Number>`  
@@ -165,3 +166,6 @@ Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-relea
 
 Every milestone is tracked using a two-commit progression workflow.  
 View the full history in [CHANGELOG.md](CHANGELOG.md).
+=======
+# FLASHA
+>>>>>>> 717c6261e89e4a257e0b1c7d9b0ee2b2497b6d2d
