@@ -13,6 +13,7 @@ import '../../views/dictionary/dictionary_screen.dart';
 import '../../views/dictionary/word_details_screen.dart';
 import '../../views/flashcards/flashcards_screen.dart';
 import '../../views/home/home_screen.dart';
+import '../../views/learning_modes/learning_modes_screen.dart';
 import '../../views/onboarding/onboarding_screen.dart';
 import '../../views/practice/practice_screen.dart';
 import '../../views/profile/profile_screen.dart';
@@ -148,6 +149,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final category = state.extra as CategoryModel;
           return CategoryWordsScreen(category: category);
         },
+      ),
+      GoRoute(
+        path: '/learning-modes',
+        name: 'learning-modes',
+        builder: (BuildContext context, GoRouterState state) =>
+            const LearningModesScreen(),
       ),
     ],
   );

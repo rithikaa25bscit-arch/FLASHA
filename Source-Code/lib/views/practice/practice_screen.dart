@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../widgets/animated_entry.dart';
 import '../../widgets/flasha_card.dart';
@@ -31,6 +32,12 @@ class PracticeScreen extends StatelessWidget {
                       'Test your memory with interactive quizzes.',
                       style: textTheme.bodyMedium,
                       textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 20),
+                    FilledButton.icon(
+                      onPressed: () => context.push('/learning-modes'),
+                      icon: const Icon(Icons.school_rounded),
+                      label: const Text('Choose Learning Mode'),
                     ),
                   ],
                 ),
