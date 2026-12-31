@@ -9,6 +9,7 @@ import '../../views/auth/login_screen.dart';
 import '../../views/auth/signup_screen.dart';
 import '../../views/categories/categories_screen.dart';
 import '../../views/categories/category_words_screen.dart';
+import '../../views/daily_challenge/daily_challenge_screen.dart';
 import '../../views/dictionary/dictionary_screen.dart';
 import '../../views/dictionary/word_details_screen.dart';
 import '../../views/flashcards/flashcards_screen.dart';
@@ -162,6 +163,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'sentence-builder',
         builder: (BuildContext context, GoRouterState state) =>
             const SentenceBuilderScreen(),
+      ),
+      GoRoute(
+        path: '/daily-challenge',
+        name: 'daily-challenge',
+        builder: (BuildContext context, GoRouterState state) =>
+            const DailyChallengeScreen(),
       ),
     ],
   );

@@ -228,7 +228,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 Text('Daily Challenge', style: textTheme.titleLarge),
                 const SizedBox(height: 12),
                 FlashaCard(
-                  onTap: () => _showComingSoon('Daily Challenge'),
+                  onTap: () => context.push('/daily-challenge'),
                   child: Row(
                     children: [
                       Container(
