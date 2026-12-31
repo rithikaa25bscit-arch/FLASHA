@@ -4,12 +4,41 @@ import 'package:go_router/go_router.dart';
 
 import '../../views/auth/login_screen.dart';
 import '../../views/home/home_screen.dart';
+import '../../views/onboarding/onboarding_screen.dart';
 import '../../views/settings/settings_screen.dart';
+import '../../views/splash/splash_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: '/splash',
     routes: [
+      GoRoute(
+        path: '/splash',
+        name: 'splash',
+        builder: (BuildContext context, GoRouterState state) =>
+            const SplashScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        name: 'onboarding',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: const OnboardingScreen(),
+            transitionDuration: const Duration(milliseconds: 500),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: CurvedAnimation(
+                  parent: animation,
+                  curve: Curves.easeInOut,
+                ),
+                child: child,
+              );
+            },
+          );
+        },
+      ),
       GoRoute(
         path: '/',
         name: 'home',
