@@ -1,0 +1,4 @@
+[CAPSLOCK]PROMPT_24_-_T[CAPSLOCK]esting_and_[CAPSLOCK]UI_P[CAPSLOCK]olish_[RSHIFT];_test_all_app_screens_and_features,_including_ay[BACKSPACE]uthentication,_navigation,du[BACKSPACE]ictionary,flashcards,quizzes,challenges,favorites,progress,achievements,profie[BACKSPACE]le,settings,pronunciation_and_notifications._[CAPSLOCK]F[CAPSLOCK]ix_crashes,broken_buttons,calculation_and_layout_isur[BACKSPACE]es._test_different_screen_sizes_and_verify_[CAPSLOCK]APK/AAB_[CAPSLOCK]builds._[CAPSLOCK]R[CAPSLOCK]eo[BACKSPACE]port_only_verified_results
+git_add_.
+git_commit_-m_[RSHIFT][RSHIFT][RSHIFT][RSHIFT][RSHIFT][RSHIFT][RSHIFT][RSHIFT][RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt24[RSHIFT]'
+git_push
