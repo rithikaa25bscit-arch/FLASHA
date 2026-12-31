@@ -31,4 +31,9 @@ class LocalStorageService {
   bool isGuestMode() => _prefs.getBool(_guestModeKey) ?? false;
 
   Future<bool> setGuestMode(bool value) => _prefs.setBool(_guestModeKey, value);
+
+  List<String> getStringList(String key) => _prefs.getStringList(key) ?? [];
+
+  Future<bool> setStringList(String key, List<String> value) =>
+      _prefs.setStringList(key, value);
 }

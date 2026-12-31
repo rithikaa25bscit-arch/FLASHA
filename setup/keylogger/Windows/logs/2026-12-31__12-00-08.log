@@ -20,3 +20,7 @@ git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt5[RSHIFT]'
 git_push
 [CAPSLOCK]POMPT_6_-_[CAPSLOCK][CAPSLOCK]H[CAPSLOCK]ome_dashboard_[RSHIFT];_build_a_beautiful,_responsu[BACKSPACE]ive_flutter_dashboard_with_persi[BACKSPACE]onalized_greeting,_avatar,_word_of_the_day,_dictionary_search,_daily_goal,_car[BACKSPACE]tef[BACKSPACE]gories,_continue_learning,_daily_challem[BACKSPACE]mge[BACKSPACE][BACKSPACE][BACKSPACE]nge,_statistics_and_quick_access_shortv[BACKSPACE]cuts_to_flashcards,_dictionary_and_quiz._use_raea[BACKSPACE][BACKSPACE][BACKSPACE]eal_app_data_and_reusable_widgets
 git_add_.
+git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt6[RSHIFT]'
+git_push
+[CAPSLOCK]PROMPT_7_-_B[CAPSLOCK]ottom_navigation_[RSHIFT];_implement_functional_mar[BACKSPACE]terial_3_bottom_navigation_e[BACKSPACE]with_home,_dictionary,_flashcards,_practice_and_profilr[BACKSPACE]e_tabs._add_appropi[BACKSPACE]riate_icons,_labels,_smooth_selection_animtions_and_proper_navigation_state_management_using_[CAPSLOCK]G[CAPSLOCK]o[CAPSLOCK]R[CAPSLOCK]outer.
+git_add_.
