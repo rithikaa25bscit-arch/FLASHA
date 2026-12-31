@@ -3,19 +3,55 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/home_viewmodel.dart';
 import '../../widgets/animated_entry.dart';
 import '../../widgets/flasha_card.dart';
 import '../../widgets/gradient_background.dart';
 import '../../widgets/responsive_layout.dart';
+import 'widgets/dashboard_header.dart';
+import 'widgets/quick_shortcuts_row.dart';
+import 'widgets/stats_and_goal_section.dart';
+import 'widgets/word_of_the_day_card.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  final _searchController = TextEditingController();
+  String _selectedCategory = 'All';
+
+  static const List<String> _categories = [
+    'All',
+    'Business',
+    'Travel',
+    'Academic',
+    'Daily',
+  ];
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _showComingSoon(String feature) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('$feature is ready to open from here.')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final user = ref.watch(authViewModelProvider).valueOrNull;
     final flashcardsState = ref.watch(homeViewModelProvider);
+    final cards = flashcardsState.valueOrNull ?? [];
     final textTheme = Theme.of(context).textTheme;
+    final isWide = !ResponsiveLayout.isMobile(context);
 
     return GradientBackground(
       child: Scaffold(
@@ -42,126 +78,185 @@ class HomeScreen extends ConsumerWidget {
           ),
           actions: [
             IconButton(
-              icon: const Icon(Icons.account_circle_outlined),
-              onPressed: () => context.push('/login'),
-              tooltip: 'Account',
-            ),
-            IconButton(
               icon: const Icon(Icons.tune_rounded),
               onPressed: () => context.push('/settings'),
               tooltip: 'Settings',
             ),
           ],
         ),
-        body: flashcardsState.when(
-          data: (cards) {
-            if (cards.isEmpty) {
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 460),
-                    child: AnimatedEntry(
-                      child: FlashaCard(
-                        gradient: AppTheme.accentGradient,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.auto_awesome_rounded,
-                              size: 48,
-                              color: Colors.white,
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              'Welcome to FLASHA',
-                              style: textTheme.headlineMedium?.copyWith(
-                                color: Colors.white,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Your smart flashcards will appear here. Ready to learn faster?',
-                              style: textTheme.bodyMedium?.copyWith(
-                                color: Colors.white.withValues(alpha: 0.9),
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      ),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: isWide ? 960 : 600),
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                AnimatedEntry(child: DashboardHeader(user: user)),
+                const SizedBox(height: 20),
+                AnimatedEntry(
+                  delayMs: 50,
+                  child: TextField(
+                    controller: _searchController,
+                    onSubmitted: (query) {
+                      if (query.trim().isNotEmpty) {
+                        _showComingSoon('Dictionary search for "$query"');
+                      }
+                    },
+                    decoration: const InputDecoration(
+                      hintText: 'Search dictionary...',
+                      prefixIcon: Icon(Icons.search_rounded),
                     ),
                   ),
                 ),
-              );
-            }
-
-            final isWide = !ResponsiveLayout.isMobile(context);
-            return GridView.builder(
-              padding: const EdgeInsets.all(20),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: isWide ? 2 : 1,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
-                childAspectRatio: isWide ? 2.4 : 2.8,
-              ),
-              itemCount: cards.length,
-              itemBuilder: (context, index) {
-                final card = cards[index];
-                return AnimatedEntry(
-                  delayMs: index * 60,
-                  child: FlashaCard(
+                const SizedBox(height: 20),
+                const AnimatedEntry(
+                  delayMs: 100,
+                  child: WordOfTheDayCard(),
+                ),
+                const SizedBox(height: 20),
+                AnimatedEntry(
+                  delayMs: 150,
+                  child: QuickShortcutsRow(
+                    onFlashcardsTap: () => _showComingSoon('Flashcards'),
+                    onDictionaryTap: () => _showComingSoon('Dictionary'),
+                    onQuizTap: () => _showComingSoon('Quiz'),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                AnimatedEntry(
+                  delayMs: 200,
+                  child: StatsAndGoalSection(wordsCount: cards.length),
+                ),
+                const SizedBox(height: 24),
+                Text('Categories', style: textTheme.titleLarge),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 40,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: _categories.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 8),
+                    itemBuilder: (context, index) {
+                      final category = _categories[index];
+                      return ChoiceChip(
+                        label: Text(category),
+                        selected: _selectedCategory == category,
+                        onSelected: (_) =>
+                            setState(() => _selectedCategory = category),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Text('Continue Learning', style: textTheme.titleLarge),
+                const SizedBox(height: 12),
+                if (flashcardsState.isLoading)
+                  const Center(child: CircularProgressIndicator())
+                else if (cards.isEmpty)
+                  FlashaCard(
                     child: Row(
                       children: [
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            gradient: AppTheme.accentGradient,
+                            color:
+                                AppTheme.primaryPurple.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: const Icon(
-                            Icons.style_rounded,
-                            color: Colors.white,
+                            Icons.school_rounded,
+                            color: AppTheme.primaryPurple,
                           ),
                         ),
                         const SizedBox(width: 16),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                card.title,
+                                'No active decks yet',
                                 style: textTheme.titleMedium,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
                               ),
-                              const SizedBox(height: 4),
                               Text(
-                                card.front,
+                                'Start with Flashcards or Dictionary to build your deck.',
                                 style: textTheme.bodyMedium,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
                               ),
                             ],
                           ),
                         ),
-                        IconButton(
-                          icon: const Icon(Icons.delete_outline_rounded),
-                          onPressed: () => ref
-                              .read(homeViewModelProvider.notifier)
-                              .deleteFlashcard(card.id),
-                        ),
                       ],
                     ),
+                  )
+                else
+                  ...cards.take(3).map(
+                        (card) => Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: FlashaCard(
+                            child: ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  gradient: AppTheme.accentGradient,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(
+                                  Icons.style_rounded,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              title: Text(card.title, style: textTheme.titleMedium),
+                              subtitle: Text(
+                                card.front,
+                                style: textTheme.bodyMedium,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                const SizedBox(height: 24),
+                Text('Daily Challenge', style: textTheme.titleLarge),
+                const SizedBox(height: 12),
+                FlashaCard(
+                  onTap: () => _showComingSoon('Daily Challenge'),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          gradient: AppTheme.accentGradient,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Icon(
+                          Icons.emoji_events_rounded,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '5-Minute Quick Quiz',
+                              style: textTheme.titleMedium,
+                            ),
+                            Text(
+                              'Test today\'s vocabulary and boost your streak.',
+                              style: textTheme.bodyMedium,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right_rounded),
+                    ],
                   ),
-                );
-              },
-            );
-          },
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => Center(child: Text('Error: $error')),
+                ),
+                const SizedBox(height: 24),
+              ],
+            ),
+          ),
         ),
       ),
     );
