@@ -5,9 +5,14 @@ import 'package:go_router/go_router.dart';
 import '../../views/auth/forgot_password_screen.dart';
 import '../../views/auth/login_screen.dart';
 import '../../views/auth/signup_screen.dart';
+import '../../views/dictionary/dictionary_screen.dart';
+import '../../views/flashcards/flashcards_screen.dart';
 import '../../views/home/home_screen.dart';
 import '../../views/onboarding/onboarding_screen.dart';
+import '../../views/practice/practice_screen.dart';
+import '../../views/profile/profile_screen.dart';
 import '../../views/settings/settings_screen.dart';
+import '../../views/shell/main_shell_screen.dart';
 import '../../views/splash/splash_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -41,11 +46,57 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           );
         },
       ),
-      GoRoute(
-        path: '/',
-        name: 'home',
-        builder: (BuildContext context, GoRouterState state) =>
-            const HomeScreen(),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return MainShellScreen(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                name: 'home',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/dictionary',
+                name: 'dictionary',
+                builder: (context, state) => const DictionaryScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/flashcards',
+                name: 'flashcards',
+                builder: (context, state) => const FlashcardsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/practice',
+                name: 'practice',
+                builder: (context, state) => const PracticeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/profile',
+                name: 'profile',
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: '/login',

@@ -116,9 +116,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 AnimatedEntry(
                   delayMs: 150,
                   child: QuickShortcutsRow(
-                    onFlashcardsTap: () => _showComingSoon('Flashcards'),
-                    onDictionaryTap: () => _showComingSoon('Dictionary'),
-                    onQuizTap: () => _showComingSoon('Quiz'),
+                    onFlashcardsTap: () => context.go('/flashcards'),
+                    onDictionaryTap: () => context.go('/dictionary'),
+                    onQuizTap: () => context.go('/practice'),
                   ),
                 ),
                 const SizedBox(height: 20),
