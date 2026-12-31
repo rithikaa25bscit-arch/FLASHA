@@ -36,4 +36,8 @@ class LocalStorageService {
 
   Future<bool> setStringList(String key, List<String> value) =>
       _prefs.setStringList(key, value);
+
+  int? getInt(String key) => _prefs.getInt(key);
+
+  Future<bool> setInt(String key, int value) => _prefs.setInt(key, value);
 }
