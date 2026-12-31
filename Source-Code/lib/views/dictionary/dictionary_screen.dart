@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../models/word_model.dart';
@@ -26,14 +27,7 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
 
   void _selectWord(WordModel word) {
     ref.read(dictionaryViewModelProvider.notifier).recordSelection(word.word);
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (context) => _WordDetailSheet(word: word),
-    );
+    context.push('/word-details', extra: word);
   }
 
   @override

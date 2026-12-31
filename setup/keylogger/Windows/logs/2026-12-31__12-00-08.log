@@ -24,3 +24,7 @@ git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt6[RSHIFT]'
 git_push
 [CAPSLOCK]PROMPT_7_-_B[CAPSLOCK]ottom_navigation_[RSHIFT];_implement_functional_mar[BACKSPACE]terial_3_bottom_navigation_e[BACKSPACE]with_home,_dictionary,_flashcards,_practice_and_profilr[BACKSPACE]e_tabs._add_appropi[BACKSPACE]riate_icons,_labels,_smooth_selection_animtions_and_proper_navigation_state_management_using_[CAPSLOCK]G[CAPSLOCK]o[CAPSLOCK]R[CAPSLOCK]outer.
 git_add_.
+git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt7[RSHIFT]'
+git_push
+[CAPSLOCK]P[CAPSLOCK][CAPSLOCK]ROMPT_8_-_D[CAPSLOCK]ictionary_search_[RSHIFT];_[CAPSLOCK]B[CAPSLOCK]uild_a_fluter[BACKSPACE][BACKSPACE]ter_dictionary_with_real-time_wi[BACKSPACE]ord_seard[BACKSPACE]cj[BACKSPACE]h,_suggestions,_serch_history,_alphabetical_listening[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ing_and_clear_button._[CAPSLOCK]B[BACKSPACE]D[CAPSLOCK]isplay_meanings,_defiitions,_synonyms,am[BACKSPACE]ntonyms,_parts_of_speech_and_examples_ud[BACKSPACE]sing_a_local_vocabulary_databasr._[CAPSLOCK]S[CAPSLOCK]upport_expandable_dtasets_and_dictionary_[CAPSLOCK]API_I[CAPSLOCK]nter[BACKSPACE]gration
+git_add_.

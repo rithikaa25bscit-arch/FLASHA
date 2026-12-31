@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../models/word_model.dart';
 import '../../views/auth/forgot_password_screen.dart';
 import '../../views/auth/login_screen.dart';
 import '../../views/auth/signup_screen.dart';
 import '../../views/dictionary/dictionary_screen.dart';
+import '../../views/dictionary/word_details_screen.dart';
 import '../../views/flashcards/flashcards_screen.dart';
 import '../../views/home/home_screen.dart';
 import '../../views/onboarding/onboarding_screen.dart';
@@ -121,6 +123,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'settings',
         builder: (BuildContext context, GoRouterState state) =>
             const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/word-details',
+        name: 'word-details',
+        builder: (BuildContext context, GoRouterState state) {
+          final word = state.extra as WordModel;
+          return WordDetailsScreen(word: word);
+        },
       ),
     ],
   );
