@@ -24,6 +24,11 @@ class PracticeScreen extends ConsumerWidget {
           title: const Text('Vocabulary Quiz'),
           actions: [
             IconButton(
+              icon: const Icon(Icons.edit_note_rounded),
+              tooltip: 'Sentence Builder',
+              onPressed: () => context.push('/sentence-builder'),
+            ),
+            IconButton(
               icon: const Icon(Icons.school_outlined),
               tooltip: 'Learning Modes',
               onPressed: () => context.push('/learning-modes'),
