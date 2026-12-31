@@ -12,3 +12,8 @@ git_remote_set-url_origin_[LCONTROL]v
 git_remote_-v
 git_status
 git_add_.
+gi_[BACKSPACE]t_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt[RSHIFT]'[CAPSLOCK][CAPSLOCK][CAPSLOCK]P[CAPSLOCK]rompt[RSHIFT]'
+git_bramn[BACKSPACE]nch_-[CAPSLOCK]M[CAPSLOCK]main[LEFT][LEFT][LEFT][LEFT][LEFT]_[BACKSPACE][RIGHT]_[RIGHT][RIGHT][RIGHT][RIGHT]
+git_branch_-[CAPSLOCK]M[CAPSLOCK]_main
+git_push_-u_origin_main
+gi[BACKSPACE][BACKSPACE]git_add_.
