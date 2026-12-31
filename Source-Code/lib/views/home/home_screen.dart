@@ -127,7 +127,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   child: StatsAndGoalSection(wordsCount: cards.length),
                 ),
                 const SizedBox(height: 24),
-                Text('Categories', style: textTheme.titleLarge),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Categories', style: textTheme.titleLarge),
+                    TextButton(
+                      onPressed: () => context.push('/categories'),
+                      child: const Text('View All'),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 12),
                 SizedBox(
                   height: 40,

@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../models/category_model.dart';
 import '../../models/word_model.dart';
 import '../../views/auth/forgot_password_screen.dart';
 import '../../views/auth/login_screen.dart';
 import '../../views/auth/signup_screen.dart';
+import '../../views/categories/categories_screen.dart';
+import '../../views/categories/category_words_screen.dart';
 import '../../views/dictionary/dictionary_screen.dart';
 import '../../views/dictionary/word_details_screen.dart';
 import '../../views/flashcards/flashcards_screen.dart';
@@ -130,6 +133,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (BuildContext context, GoRouterState state) {
           final word = state.extra as WordModel;
           return WordDetailsScreen(word: word);
+        },
+      ),
+      GoRoute(
+        path: '/categories',
+        name: 'categories',
+        builder: (BuildContext context, GoRouterState state) =>
+            const CategoriesScreen(),
+      ),
+      GoRoute(
+        path: '/category-words',
+        name: 'category-words',
+        builder: (BuildContext context, GoRouterState state) {
+          final category = state.extra as CategoryModel;
+          return CategoryWordsScreen(category: category);
         },
       ),
     ],
