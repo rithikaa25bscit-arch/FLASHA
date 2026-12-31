@@ -8,3 +8,7 @@ git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt16[RSHIFT]'
 git_push
 [CAPSLOCK]PROMPT_16[BACKSPACE]7_-_P[CAPSLOCK]rogress_[CAPSLOCK]D[CAPSLOCK]ashboard_[RSHIFT];_[CAPSLOCK]B[CAPSLOCK]uild_a_progress_dashboard_showing_tota;_[BACKSPACE][BACKSPACE]l_words_stdied,_learned_words,_quiz_attempts,_accuracy,_completed_sessions,_daily_goals,_weekly_activiti[BACKSPACE]y_and_categories[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]egory_progress._[CAPSLOCK]U[CAPSLOCK]se_actual_database_calculations,_chars_[BACKSPACE][BACKSPACE]ta_[BACKSPACE][BACKSPACE]s_and_progress_bars.
 git_add_.
+git_commit_-m_[RSHIFT]'[CAPSLOCK]P[CAPSLOCK]rompt17[RSHIFT]'
+git_push
+[CAPSLOCK]PROMPT_18_-_A[CAPSLOCK]chievements_and_[CAPSLOCK]S[CAPSLOCK]treacks_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ks_[RSHIFT];_create_achievements_with_learning_points,_daily_streaks,_badges_and_daliy/weekly_goals._[CAPSLOCK]I[CAPSLOCK]nclude_first_word,_first_quiz,10,50_and_100_words,_and_seven-[CAPSLOCK]D[CAPSLOCK]ay_streak_badges._[CAPSLOCK]U[CAPSLOCK]nlock_only_afteer[BACKSPACE][BACKSPACE]r_actual_copletion[LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][RIGHT]m[RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT]
+git_add_.
